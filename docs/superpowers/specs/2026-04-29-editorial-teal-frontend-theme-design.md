@@ -1,78 +1,80 @@
-# Frontend Editorial Teal Theme Design
+# 前端 Editorial Teal 主题改版设计
 
-## Summary
+## 概述
 
-Replace the existing green-centered `./frontend` visual theme with an `Editorial Teal` direction across global tokens, page-level highlight treatments, supporting accent colors, and brand image assets. The change is intentionally visual-only: no layout, copy, navigation structure, or business behavior changes are in scope.
+本次改动将 `./frontend` 现有以亮绿色为核心的视觉主题，整体替换为 `Editorial Teal` 方向，覆盖全局主题变量、页面级高亮样式、辅助强调色以及品牌位图资源。
 
-This design targets a balanced re-theme. It will update the core theme system and the current hard-coded color usages that would otherwise leave visible green remnants, while avoiding a larger theme architecture refactor.
+这次改动只涉及视觉主题，不涉及布局、文案、导航结构、交互流程或业务逻辑变更。
 
-## Goals
+本设计采用“平衡式主题收拢”方案：既会更新全局主题系统，也会清理当前页面中仍然写死的旧绿色和不协调强调色，但不会额外扩展成一次完整的主题系统重构。
 
-- Shift the frontend from bright green to a calmer `Editorial Teal` visual identity.
-- Keep the product feeling modern and tool-oriented without drifting into generic enterprise blue.
-- Preserve the content-product tone the user preferred during visual comparison.
-- Unify global CTAs, hero sections, nav highlights, focus states, cards, charts, and brand assets under the new direction.
-- Preserve semantic clarity for warning and error states.
+## 目标
 
-## Non-Goals
+- 将前端整体视觉从亮绿色切换到更冷静、更耐看的 `Editorial Teal`
+- 保持产品的现代感和工具属性，但避免落入普通企业蓝后台风格
+- 保留用户在视觉比较阶段确认的“内容产品气质”
+- 统一全局 CTA、Hero 区域、导航高亮、焦点态、卡片、图表和品牌资源的色彩方向
+- 在统一主题的同时，保留 `warning` / `error` 的语义辨识度
 
-- No page layout redesign.
-- No copy or IA changes.
-- No interaction flow or logic changes.
-- No broad design-system refactor beyond what is needed for this theme swap.
-- No semantic recoloring of warnings and destructive states into teal.
+## 非目标
 
-## Theme Direction
+- 不调整页面布局
+- 不修改文案和信息架构
+- 不改变交互流程或业务逻辑
+- 不做超出本次主题替换所需范围的大规模设计系统重构
+- 不把警告态、错误态等语义色强行改成 teal
 
-### Primary Palette
+## 主题方向
+
+### 主色板
 
 - `--color-primary`: `#0F766E`
 - `--color-primary-light`: `#14B8A6`
 - `--color-primary-dark`: `#115E59`
 - `--color-cta`: `#0F766E`
 - `--color-success`: `#0F766E`
-- `--color-info`: cyan-adjacent teal, centered around `#0891B2`
+- `--color-info`: 使用偏青蓝的相邻色，中心值控制在 `#0891B2`
 
-### Supporting Surfaces and Gradients
+### 背景与渐变
 
-- Hero gradient: `#D9F9F1 -> #FFFFFF`
-- Dark hero / dark brand gradient: deep teal anchored around `#134E4A` and `#115E59`
-- Soft accent backgrounds: `rgba(15, 118, 110, 0.08)` to `rgba(15, 118, 110, 0.14)`
-- Focus ring / glow: `rgba(15, 118, 110, 0.10)` to `rgba(15, 118, 110, 0.30)`
-- Elevated CTA shadow: `rgba(15, 118, 110, 0.22)` to `rgba(15, 118, 110, 0.35)`
+- Hero 主渐变：`#D9F9F1 -> #FFFFFF`
+- 深色 Hero / 品牌深色渐变：以 `#134E4A` 和 `#115E59` 为主
+- 浅色强调背景：`rgba(15, 118, 110, 0.08)` 到 `rgba(15, 118, 110, 0.14)`
+- 焦点环 / 发光：`rgba(15, 118, 110, 0.10)` 到 `rgba(15, 118, 110, 0.30)`
+- CTA 投影：`rgba(15, 118, 110, 0.22)` 到 `rgba(15, 118, 110, 0.35)`
 
-### Semantic Color Rules
+### 语义色规则
 
-- `success` aligns with the teal system.
-- `info` uses a neighboring cyan-blue so informational states remain distinct.
-- `warning` stays amber.
-- `error` stays red.
+- `success` 跟随 teal 主色体系
+- `info` 使用相邻的青蓝色，保持信息态区分度
+- `warning` 保持琥珀色
+- `error` 保持红色
 
-The goal is visual cohesion without degrading status recognition.
+目标是让整体视觉统一，但不牺牲状态识别能力。
 
-## Scope
+## 范围
 
-### 1. Global Theme Layer
+### 1. 全局主题层
 
-Update the shared theme primitives used across the app:
+优先更新全局共享主题基础：
 
 - [frontend/src/styles/variables.css](/Users/zzd/me/ai-passage-creator/frontend/src/styles/variables.css)
 - [frontend/src/App.vue](/Users/zzd/me/ai-passage-creator/frontend/src/App.vue)
 - [frontend/src/styles/common.css](/Users/zzd/me/ai-passage-creator/frontend/src/styles/common.css)
 
-This includes:
+覆盖内容包括：
 
-- primary colors
-- hero gradients
-- glass backgrounds
-- button gradients
-- hover and active surfaces
-- primary shadows
-- focus visuals
+- 主色变量
+- Hero 渐变
+- 毛玻璃背景
+- 主按钮渐变
+- Hover / Active 背景层
+- 主色阴影
+- 输入框与交互焦点态
 
-### 2. Page-Level Hard-Coded Color Cleanup
+### 2. 页面级硬编码颜色清理
 
-Update current page and component styles that contain embedded green or unrelated accent colors which would conflict with the new theme:
+更新当前仍然写死旧绿色或与新主题冲突的页面 / 组件样式：
 
 - [frontend/src/pages/HomePage.vue](/Users/zzd/me/ai-passage-creator/frontend/src/pages/HomePage.vue)
 - [frontend/src/pages/VipPage.vue](/Users/zzd/me/ai-passage-creator/frontend/src/pages/VipPage.vue)
@@ -81,152 +83,152 @@ Update current page and component styles that contain embedded green or unrelate
 - [frontend/src/components/AuthBrandSection.vue](/Users/zzd/me/ai-passage-creator/frontend/src/components/AuthBrandSection.vue)
 - [frontend/src/components/GlobalHeader.vue](/Users/zzd/me/ai-passage-creator/frontend/src/components/GlobalHeader.vue)
 - [frontend/src/components/StatusBadge.vue](/Users/zzd/me/ai-passage-creator/frontend/src/components/StatusBadge.vue)
-- article creation and article flow pages/components under `frontend/src/pages/article/`
-- admin statistics and management pages where cards or charts still foreground the old green
+- `frontend/src/pages/article/` 下的创作流程页及相关子组件
+- 管理统计与管理页中仍以前景绿色为主的卡片与图表
 
-Rules:
+处理规则：
 
-- Remove old green-tinted backgrounds, borders, and shadows.
-- Replace them with primary teal or soft-teal surface equivalents.
-- Keep destructive and warning states semantically separate.
-- Reduce unrelated saturated purple/orange/blue accents when they are decorative rather than semantic.
+- 清理旧绿色背景、边框、阴影和发光
+- 替换为主色 teal 或对应的浅色 teal 背景层
+- 保留错误态、警告态的语义独立性
+- 对那些只是装饰性而非语义性的高饱和紫色 / 橙色 / 蓝色进行收敛，避免新主题下显得过花
 
-### 3. Accent Consolidation
+### 3. 辅助强调色收拢
 
-Not every accent becomes the exact same teal. The interface should remain scannable.
+不是所有强调色都改成同一个 teal，否则界面会失去扫描层级。
 
-Approved accent lanes:
+允许使用的强调色层级：
 
-- deep teal: primary CTA, nav active, brand anchors
-- bright teal: active emphasis and success-adjacent highlights
-- cyan-teal: info states and secondary chart series
-- pale mint: soft backgrounds, badges, hover chips
+- 深 teal：主 CTA、导航激活态、品牌锚点
+- 亮 teal：主强调、高亮状态、成功态附近视觉
+- 青蓝 teal：信息态、图表第二序列
+- 浅薄荷：浅背景、badge、hover 底色
 
-This preserves hierarchy while keeping the entire interface inside the same color family.
+这样可以在统一主题方向的前提下，保留必要的视觉层次。
 
-### 4. Brand Assets
+### 4. 品牌资源
 
-Update:
+同步更新：
 
 - [frontend/src/assets/logo.png](/Users/zzd/me/ai-passage-creator/frontend/src/assets/logo.png)
 - [frontend/public/favicon.png](/Users/zzd/me/ai-passage-creator/frontend/public/favicon.png)
 
-Rules:
+处理规则：
 
-- preserve the existing silhouette / mark structure
-- recolor to match `Editorial Teal`
-- keep the favicon simple enough for small-size legibility
-- avoid introducing unnecessary additional gradients or detail
+- 保留现有 logo 的图形轮廓和结构
+- 仅把颜色收拢到 `Editorial Teal`
+- favicon 保持足够简洁，保证小尺寸可辨识
+- 不额外增加复杂渐变和细碎细节
 
-If the asset can be recolored cleanly, do that. If not, do the smallest practical redraw that preserves the current brand shape.
+如果现有位图可以直接无损重着色，则优先重着色；如果不能，则进行最小幅度重绘，但不得改变当前品牌形状。
 
-## Implementation Approach
+## 实现方式
 
-### Phase 1: Establish Canonical Tokens
+### 阶段 1：建立统一主题 Token
 
-First update global CSS variables and any duplicated root-level token definitions so the default theme system is coherent.
+先更新全局 CSS 变量和重复定义的根级主题变量，让默认主题系统先统一。
 
-Expected outcome:
+预期结果：
 
-- buttons, shared backgrounds, shared cards, nav highlights, and reusable surfaces start rendering in teal with minimal component changes
+- 主按钮、共享背景、共享卡片、导航高亮和复用型表面样式，能先整体切换到 teal
 
-### Phase 2: Remove Visual Drift in Page Styles
+### 阶段 2：消除页面级视觉漂移
 
-Next update page-local hard-coded values that still pin the UI to green or to unrelated saturated accents.
+再处理页面内部仍然写死绿色或与新主题冲突的局部样式。
 
-Expected outcome:
+预期结果：
 
-- no obvious green remnants remain in key user-facing pages
-- helper highlights and shadows match the new theme
+- 用户高频页面不再残留明显旧绿色
+- 局部高亮、浅底和阴影与新主题一致
 
-### Phase 3: Normalize Supporting Visual Systems
+### 阶段 3：统一辅助视觉系统
 
-Update chart palettes, status-adjacent colors, feature card accents, and other secondary UI elements so they stay coherent with the new theme without losing data readability.
+更新图表配色、状态类辅助色、功能卡片强调色等二级视觉元素，使其与新主题协调，同时保留必要区分度。
 
-Expected outcome:
+预期结果：
 
-- charts still distinguish series
-- feature sections remain lively
-- the app no longer feels stitched together from different color eras
+- 图表仍可区分数据序列
+- 功能区块仍有活力，不会全部压成一片
+- 整个应用不会出现“主题已切换，但局部还像旧时代拼接”的感觉
 
-### Phase 4: Replace Brand Image Assets
+### 阶段 4：替换品牌位图资源
 
-Regenerate or recolor the logo and favicon after the CSS system is stable, so the final assets match the actual implemented theme rather than an earlier approximation.
+在 CSS 主题稳定之后再更新 logo 和 favicon，确保品牌资源跟随最终实现效果，而不是早期草稿色值。
 
-## File-Level Guidance
+## 文件级指导
 
-### Home Page
+### 首页
 
-- Recolor the hero badge, hero gradient, CTA emphasis, and recent-article status-adjacent surfaces.
-- Re-map the feature card palette from mixed green/blue/purple/orange/red/cyan into teal-family variants where the colors are decorative rather than semantic.
-- Keep enough contrast between feature cards to avoid flattening the section.
+- 重做 Hero badge、Hero 渐变、主 CTA、最近文章状态相关浅底
+- 将功能卡片当前的绿 / 蓝 / 紫 / 橙 / 红 / 青等装饰色，收敛到 teal 邻近色带
+- 保留卡片之间足够的对比度，避免功能区全部变钝
 
-### Auth Screens
+### 登录 / 注册
 
-- Recolor large brand gradients and glass panels to the teal family.
-- Update focus rings and active input glows to match the new primary.
-- Keep white card readability intact against the new background gradients.
+- 将大面积品牌渐变和玻璃面板切换到 teal 体系
+- 更新输入框 focus ring 和激活态 glow
+- 保持白色内容卡在新背景上的可读性
 
-### Article Creation Flow
+### 创作流程页
 
-- Replace old green progress, selected-state, focus-state, and glow usages.
-- Preserve red warning/error treatments and amber usage where quota or caution meaning exists.
-- Recolor progress bars and completion emphasis to the new primary gradient.
+- 替换旧绿色的进度条、选中态、焦点态和 glow
+- 保留红色错误态和琥珀色警告态
+- 将流程进度与完成态统一到新的主色渐变
 
-### Admin Statistics
+### 管理统计页
 
-- Update stat-card icons and chart series so the first-class series aligns with the new primary.
-- Keep at least one neighboring cyan tone and one muted neutral to retain data separation.
-- Avoid using too many near-identical teal values in the same chart.
+- 更新统计卡图标底色与图表主序列，让第一主序列跟随新主色
+- 至少保留一个相邻青蓝色和一个中性灰序列，确保数据可分辨
+- 避免同一张图中使用过多相近 teal，导致数据层级不清
 
-## Data Flow / Dependency Notes
+## 数据流与依赖说明
 
-There is no backend or data contract impact. This work depends only on:
+这次改动不影响后端接口、数据结构或数据流，依赖仅限于：
 
-- CSS variable resolution
-- component-scoped styles
-- inline style props used by Ant Design Vue and chart components
-- static image assets
+- CSS 变量解析
+- 组件 scoped 样式
+- Ant Design Vue 和图表组件的内联颜色配置
+- 静态位图资源
 
-The main implementation risk is incomplete coverage of hard-coded values rather than behavioral regression.
+本次实现的主要风险不是行为回归，而是硬编码颜色覆盖不全，导致旧主题残留。
 
-## Error Handling / Risk Management
+## 风险控制
 
-- Treat any remaining visible old-green element after implementation as a defect.
-- Preserve semantic red and amber colors even when the surrounding UI becomes teal.
-- Validate text contrast on pale teal backgrounds before finalizing.
-- Avoid collapsing all accents into one tone, especially in charts and feature sections.
-- If a third-party Ant Design default color leaks through, override only the clearly visible mismatch instead of broadly patching the library.
+- 实现完成后，只要还有肉眼可见的旧绿色主视觉残留，就视为缺陷
+- 保留红色和琥珀色的语义独立性
+- 在浅 teal 背景上重点检查文字对比度
+- 避免把所有辅助色压成一个颜色，尤其是图表和功能卡片区
+- 如果 Ant Design 默认色有局部泄漏，只覆盖明显破坏主题一致性的部分，不做过度全局覆盖
 
-## Testing and Validation
+## 测试与验收
 
-### Required Checks
+### 必做验证
 
-- Build the frontend successfully with a production build.
-- Visually inspect:
-  - home page
-  - login page
-  - register page
-  - VIP page
-  - article create flow
-  - article list/detail
-  - admin statistics page
+- 成功执行一次前端生产构建
+- 目视检查以下页面：
+  - 首页
+  - 登录页
+  - 注册页
+  - VIP 页
+  - 创作流程页
+  - 文章列表 / 详情页
+  - 管理统计页
 
-### Acceptance Criteria
+### 验收标准
 
-- No obvious old-green primary visuals remain in the inspected frontend pages.
-- Primary CTA, nav active state, hero backgrounds, focus states, and hover surfaces all read as `Editorial Teal`.
-- Warning and error states remain visually distinct and semantically correct.
-- Supporting accents remain distinguishable while staying within the teal-adjacent family.
-- `logo.png` and `favicon.png` match the new theme direction.
-- Frontend production build passes.
+- 上述关键页面不再残留明显旧绿色主视觉
+- 主 CTA、导航激活态、Hero 背景、焦点态和 hover 背景统一为 `Editorial Teal`
+- `warning` / `error` 状态仍然语义清晰
+- 辅助强调色仍可区分，但整体不跳出 teal 邻近色系
+- `logo.png` 和 `favicon.png` 与新主题一致
+- 前端生产构建通过
 
-## Out of Scope Risks Accepted
+## 接受的范围外风险
 
-- This change may leave some low-visibility edge-case colors untouched if they are not user-facing primary visuals.
-- This spec does not attempt to unify every future accent into a formal semantic token taxonomy.
-- This spec does not add runtime theming or dark mode.
+- 某些低可见度、非关键路径的边角颜色，可能不会在本次改动中被完全统一
+- 本文档不尝试把所有未来强调色进一步抽象成完整语义 token 体系
+- 本次不增加运行时主题切换，也不引入 dark mode
 
-## Implementation Boundary
+## 实现边界
 
-This is a theme migration, not a UI rewrite. Prefer focused token changes and targeted page-level corrections over structural refactors.
+这是一轮主题迁移，不是 UI 重做。实现时应优先采用“全局 token 调整 + 必要页面局部修正”的方式，而不是做结构性重构。
